@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UNIRIDE Help & Support</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<div class="container profile">
+
+  <!-- Close Button -->
+  <button class="bbt" onclick="goBack()">Close</button>
+
+  <h2>Help & Support</h2>
+
+  <!-- FAQ Section -->
+  <div class="profile-card1">
+    <h3>Frequently Asked Questions</h3>
+
+    <p><strong>🚗 How do I book a ride?</strong><br>
+    Go to Home → Select your route → Confirm booking.</p>
+
+    <p><strong>💳 Is the service free?</strong><br>
+    Yes, UNIRIDE is free for students.</p>
+
+    <p><strong>❌ How do I cancel a ride?</strong><br>
+    Go to your bookings and click cancel.</p>
+
+    <p><strong>🔐 Is my data safe?</strong><br>
+    Yes, your data is securely stored.</p>
+  </div>
+
+  <!-- Contact Support -->
+  <div class="profile-card1">
+    <h3>Contact Support</h3>
+
+    <p><strong>Email:</strong> support@uniride.com</p>
+    <p><strong>Phone:</strong> +91 9876543210</p>
+
+    <button onclick="contactSupport()">Contact Now</button>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button onclick="goHome()">Home</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+</div>
+
+<script>
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+
+function goHome() {
+  window.location.href = "dashboard.html";
+}
+
+function logout() {
+  window.location.href = "login.html";
+}
+
+function contactSupport() {
+  alert("Support team will contact you soon!");
+}
+</script>
+
+</body>
+</html>

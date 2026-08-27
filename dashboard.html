@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UNIRIDE Ride Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <!-- Left Section -->
+        <div class="left-section">
+            <a href="profile.html" class="profile-pic"></a> 
+            <div class="company-name">UNIRIDE</div>
+        </div>
+
+        <!-- Center Section -->
+        <div class="center-section">
+            <div class="dropdown">
+                <button class="dropbtn" onclick="toggleMenu()">Find by ▼</button>
+                <div class="dropdown-content" id="dropdownMenu">
+                    <a href="#" onclick="chooseRoute('city')">City to Campus</a>
+                    <a href="#" onclick="chooseRoute('campus')">Campus to City</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right-section">
+            <a href="home.html" class="home-btn">HOME</a>
+            <a  class="help-btn"  href="help.html">Help & Support</a>
+            <a href="login.html" class="home-btn" onclick="logout()">LOGOUT</a>
+            <div ></div>
+            
+        </div>
+
+    </div>
+    <main class="ride-page">
+        <section class="booking-panel">
+            <h1>Find Your UNIRIDE</h1>
+            <p id="welcomeText">Book a student ride between city and campus.</p>
+
+            <div class="booking-form">
+                <label for="pickup">Pickup</label>
+                <select id="pickup">
+                    <option>Bhopal City</option>
+                    <option>Campus Gate</option>
+                    <option>Bhopal Airport</option>
+                    <option>Habibganj Station</option>
+                </select>
+
+                <label for="drop">Drop</label>
+                <select id="drop">
+                    <option>Campus Gate</option>
+                    <option>Bhopal City</option>
+                    <option>Bhopal Airport</option>
+                    <option>Habibganj Station</option>
+                </select>
+
+                <label for="time">Time</label>
+                <input id="time" type="time">
+
+                <button onclick="bookRide()">Book Ride</button>
+                <p id="bookingMessage"></p>
+            </div>
+        </section>
+
+        <section class="map-panel" aria-label="Bhopal route map"></section>
+    </main>
+    <script>
+        const currentUser = JSON.parse(localStorage.getItem('student'));
+
+        if (!currentUser) {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById('welcomeText').innerText =
+                `Welcome ${currentUser.studentName}. Book your ${currentUser.college || 'UNIRIDE'} ride.`;
+        }
+
+        function toggleMenu() {
+            var menu = document.getElementById("dropdownMenu");
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+
+        function chooseRoute(type) {
+            const pickup = document.getElementById('pickup');
+            const drop = document.getElementById('drop');
+
+            if (type === 'city') {
+                pickup.value = 'Bhopal City';
+                drop.value = 'Campus Gate';
+            } else {
+                pickup.value = 'Campus Gate';
+                drop.value = 'Bhopal City';
+            }
+
+            document.getElementById("dropdownMenu").style.display = "none";
+        }
+
+        function bookRide() {
+            const pickup = document.getElementById('pickup').value;
+            const drop = document.getElementById('drop').value;
+            const time = document.getElementById('time').value;
+            const message = document.getElementById('bookingMessage');
+
+            if (!time) {
+                message.style.color = '#ff6b6b';
+                message.innerText = 'Please select a ride time.';
+                return;
+            }
+
+            const booking = { pickup, drop, time };
+            localStorage.setItem('booking', JSON.stringify(booking));
+            message.style.color = 'lightgreen';
+            message.innerText = `Ride booked from ${pickup} to ${drop} at ${time}.`;
+        }
+
+        function logout() {
+            localStorage.removeItem('booking');
+        }
+
+window.onclick = function(event) {
+    if (!event.target.matches('.dropbtn')) {
+        var menu = document.getElementById("dropdownMenu");
+        if (menu.style.display === "block") {
+            menu.style.display = "none";
+        }
+    }
+};
+    </script>
+
+</body>
+</html>

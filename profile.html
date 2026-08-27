@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UNIRIDE Profile</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<div class="container profile">
+  <button onclick="closePanel()">Close</button>
+
+
+  <h2>Student Profile</h2>
+
+  <div class="profile-card">
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>ID:</strong> <span id="id"></span></p>
+    <p><strong>Branch:</strong> <span id="branch"></span></p>
+    <p><strong>College:</strong> <span id="college"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>Contact:</strong> <span id="contact"></span></p>
+  </div>
+
+  <div class="actions">
+    <button onclick="goHome()">Home</button>
+    <button onclick="logout()">Logout</button>
+    <button onclick="clearData()">Delete Account</button>
+  </div>
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem('student'));
+
+if (!user) {
+  window.location.href = "login.html";
+}
+
+document.getElementById('name').innerText = user.studentName;
+document.getElementById('id').innerText = user.studentId;
+document.getElementById('branch').innerText = user.branch;
+document.getElementById('college').innerText = user.college || 'UNIRIDE';
+document.getElementById('email').innerText = user.email;
+document.getElementById('contact').innerText = user.contact;
+
+
+function goHome() {
+  window.location.href = "dashboard.html";
+}
+
+function logout() {
+  window.location.href = "login.html";
+}
+
+function clearData() {
+  localStorage.removeItem('student');
+  window.location.href = "login.html";
+}
+function closePanel() {
+    window.location.href = "dashboard.html";
+}
+
+// function closePanel() {
+//     parent.closeProfile();
+// }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Header Layout */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+
+/* Left Section */
+.left-section {
+    display: flex;
+    align-items: center;
+}
+
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    background: url('profile.png') no-repeat center/cover;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 2px solid #00eaff;
+}
+
+.company-name {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Center Section */
+.center-section {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.dropbtn {
+    width: 220px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-size: 16px;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    width: 880px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.85);
+    border-radius: 15px;
+    top: 55px;
+    padding: 20px;
+    backdrop-filter: blur(15px);
+}
+
+/* Bigger Options */
+.dropdown-content a {
+    color: white;
+    padding: 25px;
+    display: block;
+    text-decoration: none;
+    border-radius: 12px;
+    margin: 15px 0;
+    font-size: 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+/* Holographic Hover Effect */
+.dropdown-content a::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        60deg,
+        transparent,
+        rgba(0,255,255,0.5),
+        transparent
+    );
+    transform: rotate(25deg);
+    opacity: 0;
+}
+
+.dropdown-content a:hover::before {
+    opacity: 1;
+    animation: holo 2s linear infinite;
+}
+
+@keyframes holo {
+    0% { transform: translateX(-100%) rotate(25deg); }
+    100% { transform: translateX(100%) rotate(25deg); }
+}
+
+.dropdown-content a:hover {
+    background: rgba(0,255,255,0.15);
+    box-shadow: 0 0 20px rgba(0,255,255,0.7);
+}
+
+/* Right Section */
+.right-section {
+    display: flex;
+    gap: 20px;
+    font-weight: bold;
+    align-items: center;
+}
+
+.home-btn {
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+    
+}
+
+.home-btn:hover {
+    color: #00eaff;
+}
+
+.help-btn {
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+}
+.help-btn:hover {
+    color: #00eaff;
+}
+
+
+/* ...................home..................................... */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    background: url('profile.png') no-repeat center/cover;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid #00eaff;
+}
+
+.company-name {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.right-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.help {
+    cursor: pointer;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.dashboard-text {
+    font-weight: bold;
+    font-size: 20px;
+    color: #00eaff;
+    text-decoration: none;
+}
+
+/* Card Container */
+.card-container {
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/*.................... Cards....................................*/
+.card {
+    width: 100%;
+    height: 120px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    padding: 10px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 20px rgba(0,255,255,0.5);
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+/*.................... Holographic Effect........................ */
+.card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        60deg,
+        transparent,
+        rgba(0,255,255,0.4),
+        transparent
+    );
+    transform: rotate(25deg);
+    animation: holo 4s linear infinite;
+}
+
+@keyframes holo {
+    0% { transform: translateX(-100%) rotate(25deg); }
+    100% { transform: translateX(100%) rotate(25deg); }
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 40px rgba(0,255,255,0.8);
+  
+}
+.card:hoverhover::before {
+  opacity: 1;
+  transform: rotate(-45deg) translateY(100%);
+}
+
+.card h2 {
+    position: relative;
+    z-index: 1;
+    margin-left: 20px;
+}
+
+
+
+
+
+
+/* ............................................login.......................................... */
+
+
+
+.hero-image,
+.map-panel {
+    width: 100%;
+    height: 650px; /* adjust as needed */
+    background-image: url('map.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+
+.profile-panel {
+    position: fixed;
+    top: 0;
+    left: -40%; /* hidden initially */
+    width: 40%; /* 2/5 of screen */
+    height: 100%;
+    background: white;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    transition: 0.4s ease;
+    z-index: 1000;
+}
+
+.profile-panel iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.ride-page {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) 1fr;
+    min-height: calc(100vh - 80px);
+}
+
+.booking-panel {
+    padding: 28px;
+    background: rgba(0,0,0,0.35);
+    border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.booking-panel h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+.booking-panel p {
+    color: #dffcff;
+}
+
+.booking-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.booking-form label {
+    font-weight: bold;
+}
+
+.booking-form select,
+.booking-form input,
+.booking-form button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.booking-form button {
+    margin-top: 8px;
+    background: #00eaff;
+    color: #06262c;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#bookingMessage {
+    min-height: 22px;
+    color: lightgreen;
+    font-weight: bold;
+}
+
+@media (max-width: 760px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .center-section {
+        position: static;
+        transform: none;
+        order: 3;
+        width: 100%;
+    }
+
+    .dropbtn,
+    .dropdown-content {
+        width: 100%;
+    }
+
+    .dropdown-content {
+        left: 0;
+        transform: none;
+    }
+
+    .ride-page {
+        grid-template-columns: 1fr;
+    }
+
+    .map-panel {
+        min-height: 420px;
+    }
+}

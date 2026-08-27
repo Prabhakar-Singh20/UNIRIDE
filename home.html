@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UNIRIDE Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-section">
+            <div class="logo"></div>
+            <div class="company-name">UNIRIDE</div>
+        </div>
+
+        <div class="right-menu">
+            <a class="dashboard-text" href="home.html">Home</a>
+            <a class="help" href="help.html">Help & Support</a>
+        </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="card-container">
+        <div class="card" onclick="goToLogin('LNCT')">
+            <h2>Login for LNCT</h2>
+        </div>
+
+        <div class="card" onclick="goToLogin('Oriental')">
+            <h2>Login for Oriental</h2>
+        </div>
+
+        <div class="card" onclick="goToLogin('Google')">
+            <h2>Login for Google</h2>
+        </div>
+        <script>
+      function goToLogin(college) {
+        localStorage.setItem("selectedCollege", college);
+        window.location.href = "login.html";
+}
+</script>
+    </div>
+
+</body>
+</html>
